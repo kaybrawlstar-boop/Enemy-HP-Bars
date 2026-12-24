@@ -47,6 +47,10 @@
 			<HintPath>$(HKRefs)/UnityEngine.CoreModule.dll</HintPath>
 			<Private>false</Private>
 		</Reference>
+		<Reference Include="UnityEngine.TextRenderingModule">
+			<HintPath>$(HKRefs)/UnityEngine.TextRenderingModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
 		<Reference Include="UnityEngine.ImageConversionModule">
 			<HintPath>$(HKRefs)/UnityEngine.ImageConversionModule.dll</HintPath>
 			<Private>false</Private>
@@ -70,7 +74,7 @@
 		<Reference Include="Newtonsoft.Json">
 			<HintPath>$(HKModdingApi)/Newtonsoft.Json.dll</HintPath>
 		</Reference>
-		<Reference Include="CustomKnight">
+		<Reference Include="Custom Knight">
 			<HintPath>$(HKModRefs)/CustomKnight/CustomKnight.dll</HintPath>
 		</Reference>
 		<Reference Include="Satchel">
