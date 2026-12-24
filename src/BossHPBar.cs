@@ -51,7 +51,7 @@ public class BossHPBar : MonoBehaviour {
 		bossNameLabel.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
 		bossNameLabel.fontSize = 18;
 		bossNameLabel.fontStyle = FontStyle.Bold;
-		bossNameLabel.alignment = TextAnchor.MiddleCenter;
+		bossNameLabel.alignment = TextAnchor.MiddleRight;
 		bossNameLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
 		bossNameLabel.verticalOverflow = VerticalWrapMode.Overflow;
 		bossNameLabel.raycastTarget = false;
@@ -77,10 +77,10 @@ public class BossHPBar : MonoBehaviour {
 		bossNameLabel.text = bossName;
 
 		RectTransform nameRect = nameObject.GetComponent<RectTransform>();
-		nameRect.anchorMin = new Vector2(0.5f, 1f);
-		nameRect.anchorMax = new Vector2(0.5f, 1f);
-		nameRect.pivot = new Vector2(0.5f, 0f);
-		nameRect.anchoredPosition = new Vector2(0f, 4f);
+		nameRect.anchorMin = new Vector2(0f, 0.5f);
+		nameRect.anchorMax = new Vector2(0f, 0.5f);
+		nameRect.pivot = new Vector2(1f, 0.5f);
+		nameRect.anchoredPosition = new Vector2(-8f, 0f);
 		nameRect.sizeDelta = new Vector2(300f, 26f);
 
 		bg_go.GetComponent<Image>().preserveAspect = false;
