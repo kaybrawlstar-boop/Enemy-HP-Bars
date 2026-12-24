@@ -20,7 +20,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<HKRefs Condition="$(HKRefs) == ''">D:/Steamself/steamapps/common/Hollow Knight/hollow_knight_Data/Managed</HKRefs>
+		<HKRefs Condition="$(HKRefs) == ''">D:/SteamLibrary/steamapps/common/Hollow Knight/hollow_knight_Data/Managed</HKRefs>
 		<HKModdingApi Condition="$(HKModdingApi) == ''">$(HKRefs)</HKModdingApi>
 		<HKModRefs Condition="$(HKModRefs) == ''">$(HKRefs)/Mods</HKModRefs>
 		<HKModOutputPath Condition="$(HKModOutputPath) == ''">$(HKModRefs)</HKModOutputPath>
