@@ -71,7 +71,7 @@
 			<HintPath>$(HKModdingApi)/Newtonsoft.Json.dll</HintPath>
 		</Reference>
 		<Reference Include="CustomKnight">
-			<HintPath>$(HKModRefs)/Custom Knight/CustomKnight.dll</HintPath>
+			<HintPath>$(HKModRefs)/CustomKnight/CustomKnight.dll</HintPath>
 		</Reference>
 		<Reference Include="Satchel">
 			<HintPath>$(HKModRefs)/Satchel/Satchel.dll</HintPath>
