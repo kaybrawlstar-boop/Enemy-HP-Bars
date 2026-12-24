@@ -15,6 +15,7 @@ public class BossHPBar : MonoBehaviour {
 	private const float scaleFactor = 2f / 3f;
 
 	public Image health_bar;
+	private Text bossNameLabel;
 
 	public float maxHP;
 
@@ -43,6 +44,25 @@ public class BossHPBar : MonoBehaviour {
 		health_bar.type = Image.Type.Filled;
 		health_bar.fillMethod = Image.FillMethod.Horizontal;
 		health_bar.preserveAspect = false;
+
+		GameObject nameObject = new("Boss Name", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+		nameObject.transform.SetParent(fg_go.transform, false);
+		bossNameLabel = nameObject.GetComponent<Text>();
+		bossNameLabel.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+		bossNameLabel.fontSize = 18;
+		bossNameLabel.fontStyle = FontStyle.Bold;
+		bossNameLabel.alignment = TextAnchor.MiddleCenter;
+		bossNameLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
+		bossNameLabel.verticalOverflow = VerticalWrapMode.Overflow;
+		bossNameLabel.raycastTarget = false;
+		bossNameLabel.text = gameObject.name.Replace("(Clone)", "").Trim();
+
+		RectTransform nameRect = nameObject.GetComponent<RectTransform>();
+		nameRect.anchorMin = new Vector2(0.5f, 1f);
+		nameRect.anchorMax = new Vector2(0.5f, 1f);
+		nameRect.pivot = new Vector2(0.5f, 0f);
+		nameRect.anchoredPosition = new Vector2(0f, 4f);
+		nameRect.sizeDelta = new Vector2(300f, 26f);
 
 		bg_go.GetComponent<Image>().preserveAspect = false;
 		ol_go.GetComponent<Image>().preserveAspect = false;
@@ -75,6 +95,9 @@ public class BossHPBar : MonoBehaviour {
 		bg_cr.SetAlpha(alpha);
 		fg_cr.SetAlpha(alpha);
 		ol_cr.SetAlpha(alpha);
+		if (bossNameLabel != null) {
+			bossNameLabel.color = new Color(1f, 1f, 1f, alpha);
+		}
 	}
 
 	private void DestroyHPBar() {
