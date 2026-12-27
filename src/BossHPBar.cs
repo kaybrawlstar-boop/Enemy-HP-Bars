@@ -55,25 +55,7 @@ public class BossHPBar : MonoBehaviour {
 		bossNameLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
 		bossNameLabel.verticalOverflow = VerticalWrapMode.Overflow;
 		bossNameLabel.raycastTarget = false;
-		string bossName = gameObject.name.Replace("(Clone)", "").Trim();
-		const string architectPrefix = "[Architect] ";
-		if (bossName.StartsWith(architectPrefix)) {
-			bossName = bossName.Substring(architectPrefix.Length);
-		}
-
-		// Architect appends an eight-character hexadecimal instance ID to spawned objects.
-		int idStart = bossName.LastIndexOf(" (");
-		if (idStart >= 0 && bossName.EndsWith(")")) {
-			string instanceId = bossName.Substring(idStart + 2, bossName.Length - idStart - 3);
-			bool isHexId = instanceId.Length == 8;
-			for (int i = 0; i < instanceId.Length && isHexId; i++) {
-				char c = instanceId[i];
-				isHexId = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
-			}
-			if (isHexId) {
-				bossName = bossName.Substring(0, idStart).TrimEnd();
-			}
-		}
+		string bossName = GetBossDisplayName(gameObject.name);
 		bossNameLabel.text = bossName;
 
 		RectTransform nameRect = nameObject.GetComponent<RectTransform>();
@@ -102,6 +84,37 @@ public class BossHPBar : MonoBehaviour {
 		if (AnimJson.AnimExists("bossol")) {
 			ol_go.GetAddComponent<HPBarAnimationController>().Init(AnimJson.animDict["bossol"]);
 		}
+	}
+
+	private static string GetBossDisplayName(string objectName) {
+		string bossName = (objectName ?? "").Replace("(Clone)", "").Trim();
+
+		// Remove known spawner/source labels without changing real boss names.
+		const string architectPrefix = "[Architect] ";
+		if (bossName.StartsWith(architectPrefix, StringComparison.Ordinal)) {
+			bossName = bossName.Substring(architectPrefix.Length);
+		}
+
+		const string enemyFightingSuffix = " [EnemyFighting Spawn]";
+		if (bossName.EndsWith(enemyFightingSuffix, StringComparison.Ordinal)) {
+			bossName = bossName.Substring(0, bossName.Length - enemyFightingSuffix.Length).TrimEnd();
+		}
+
+		// Architect appends an eight-character hexadecimal instance ID to spawned objects.
+		int idStart = bossName.LastIndexOf(" (");
+		if (idStart >= 0 && bossName.EndsWith(")", StringComparison.Ordinal)) {
+			string instanceId = bossName.Substring(idStart + 2, bossName.Length - idStart - 3);
+			bool isHexId = instanceId.Length == 8;
+			for (int i = 0; i < instanceId.Length && isHexId; i++) {
+				char c = instanceId[i];
+				isHexId = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+			}
+			if (isHexId) {
+				bossName = bossName.Substring(0, idStart).TrimEnd();
+			}
+		}
+
+		return bossName;
 	}
 
 	private void SetHPBarAlpha(float alpha) {
